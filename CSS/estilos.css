@@ -1,0 +1,585 @@
+/* Importando uma fonte do Google Fonts (Opcional, mas recomendado) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* Reset Básico e Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4; /* Um cinza bem claro para o fundo */
+    color: #333; /* Cor do texto principal */
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+    overflow: hidden; /* Boa prática para evitar barras de rolagem indesejadas */
+}
+
+/* =================================== */
+/* ESTILOS GERAIS DE COMPONENTES */
+/* =================================== */
+:root {
+    --primary-color: #007BFF; /* Azul vibrante */
+    --secondary-color: #0056b3; /* Azul mais escuro */
+    --dark-color: #333;
+    --light-color: #f4f4f4;
+}
+
+.section-padding {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--dark-color);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Cria 3 colunas */
+    gap: 30px; /* Espaçamento entre os cards */
+}
+
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.card i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background: var(--secondary-color);
+}
+
+/* =================================== */
+/* ESTILOS ESPECÍFICOS DAS SEÇÕES */
+/* =================================== */
+
+/* --- Cabeçalho --- */
+header {
+    background: #fff;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky; /* Efeito "grudento" no topo */
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo a {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--dark-color);
+    text-decoration: none;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 25px;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+header nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Seção Hero --- */
+#hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://cdn.e-konomista.pt/uploads/2016/03/paineis-solares-e1571235187634.jpg');
+    height: 90vh; /* Ocupa 90% da altura da tela */
+    background-size: cover;
+    background-position: center;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+}
+
+/* --- Banner CTA --- */
+#cta-banner {
+    background-color: var(--primary-color);
+    color: #fff;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+#cta-banner h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+#cta-banner p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+#cta-banner .cta-button {
+    background-color: #fff;
+    color: var(--primary-color);
+}
+#cta-banner .cta-button:hover {
+    background-color: #eee;
+}
+
+/* --- Depoimentos --- */
+.testimonial-card {
+    background: #fff;
+    padding: 30px;
+    border-left: 5px solid var(--primary-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+/* =================================== */
+/* ESTILOS DAS PÁGINAS INTERNAS (SOBRE, SERVIÇOS, ETC.) */
+/* =================================== */
+
+/* --- Cabeçalho Padrão das Páginas --- */
+.page-header {
+    background-color: var(--dark-color);
+    color: #fff;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* --- Layout de Duas Colunas (Texto + Imagem) --- */
+.two-column-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Cria 2 colunas de larguras iguais */
+    gap: 50px; /* Espaço entre as colunas */
+    align-items: center; /* Alinha o conteúdo verticalmente */
+}
+
+.image-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.text-content h2 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.text-content p {
+    margin-bottom: 20px;
+}
+
+.text-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    margin-top: 30px;
+}
+
+.text-content ul {
+    list-style: none; /* Remove as bolinhas padrão da lista */
+}
+
+.text-content ul li {
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+}
+
+/* Adiciona um ícone de "check" customizado na lista */
+.text-content ul li::before {
+    content: '\2713'; /* Código do caractere de check */
+    color: var(--primary-color);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* --- CTA Final --- */
+.text-center {
+    text-align: center;
+}
+
+#cta-final h2 {
+    font-size: 2rem;
+}
+
+#cta-final p {
+    max-width: 600px;
+    margin: 15px auto 30px; /* Centraliza o parágrafo */
+}
+
+/* =================================== */
+/* ESTILOS DA PÁGINA DE SERVIÇOS */
+/* =================================== */
+
+/* Cor de fundo para seções alternadas */
+.background-light {
+    background: #fff;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* Inverte a ordem das colunas no grid */
+.two-column-grid.reverse .image-content {
+    order: 2; /* Manda a imagem para a segunda posição */
+}
+
+/* Estilos da seção "Nosso Processo" */
+.process-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 colunas para os 4 passos */
+}
+
+.process-number {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 20px; /* Centraliza o número */
+}
+
+/* =================================== */
+/* ESTILOS DA PÁGINA DE GALERIA */
+/* =================================== */
+
+.gallery-grid {
+    display: grid;
+    /* Cria colunas responsivas: no mínimo 300px de largura, se couber mais, ele adiciona mais colunas */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.gallery-item {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden; /* Garante que a imagem não "vaze" do card arredondado */
+    text-align: center;
+}
+
+.gallery-item a {
+    display: block;
+    position: relative; /* Necessário para o posicionamento do overlay */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block; /* Remove pequenos espaços em branco abaixo da imagem */
+    transition: transform 0.4s ease;
+}
+
+.gallery-item .caption {
+    padding: 15px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Efeito de Overlay ao passar o mouse */
+.gallery-item .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 123, 255, 0.7); /* Azul primário com transparência */
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    opacity: 0; /* Começa invisível */
+    transition: opacity 0.4s ease;
+}
+
+.gallery-item a:hover img {
+    transform: scale(1.1); /* Efeito de zoom na imagem */
+}
+
+.gallery-item a:hover .overlay {
+    opacity: 1; /* Torna o overlay visível */
+}
+
+/* =================================== */
+/* ESTILOS DA PÁGINA DE CONTATO */
+/* =================================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Coluna da info menor, coluna do form maior */
+    gap: 50px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-right: 20px;
+    margin-top: 5px;
+}
+
+.info-item h4 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+/* --- Estilos do Formulário --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+#contact-form-page .cta-button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+#map-location {
+    /* O iframe cuidará da sua própria largura, mas esta linha remove qualquer padding extra */
+    line-height: 0;
+}
+
+/* =================================== */
+/* ✨ DESIGN RESPONSIVO (MEDIA QUERIES) ✨ */
+/* =================================== */
+
+/* Para telas de tablets e celulares (largura máxima de 768px) */
+@media (max-width: 768px) {
+
+    /* Adicionar DENTRO do @media (max-width: 768px) */
+
+    /* --- Página de Contato --- */
+    .contact-grid {
+        grid-template-columns: 1fr; /* Faz o grid ter apenas 1 coluna */
+        padding: 25px;
+    }
+
+    /* Adicionar DENTRO do @media (max-width: 768px) */
+
+    /* Garante que a ordem da coluna seja resetada em telas pequenas */
+    .two-column-grid.reverse .image-content {
+        order: 0; /* Reseta a ordem para o padrão */
+    }
+
+    /* Ajusta a grade do processo para 2 colunas */
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Adicionar DENTRO do @media (max-width: 768px) */
+
+    /* --- Páginas Internas --- */
+    .page-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .two-column-grid {
+        grid-template-columns: 1fr; /* Faz o grid ter apenas 1 coluna */
+    }
+
+    .text-content h2 {
+        font-size: 1.8rem;
+    }
+    /* --- Ajustes Gerais --- */
+    .section-title {
+        font-size: 2rem; /* Diminui o tamanho dos títulos de seção */
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr; /* Faz os cards ocuparem 1 coluna só (empilhados) */
+    }
+
+    /* --- Cabeçalho e Navegação --- */
+    header .container {
+        flex-direction: column; /* Coloca o logo acima do menu */
+    }
+
+    header nav {
+        margin-top: 15px;
+    }
+
+    header nav ul li {
+        margin: 0 10px; /* Diminui o espaçamento do menu */
+    }
+
+    /* --- Seção Hero --- */
+    #hero {
+        height: 70vh; /* Diminui a altura da seção hero */
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem; /* Diminui o título principal */
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+}
+
+
+/* Para telas de celulares (largura máxima de 500px) */
+@media (max-width: 500px) {
+    /* Adicionar DENTRO do @media (max-width: 500px) */
+
+    /* Ajusta a grade do processo para 1 coluna em celulares */
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+    /* --- Cabeçalho e Menu Hambúrguer --- */
+    header nav {
+        width: 100%;
+    }
+
+    header nav ul {
+        display: none; /* Esconde o menu de navegação padrão */
+        flex-direction: column; /* Deixa os links do menu um abaixo do outro */
+        width: 100%;
+        text-align: center;
+        padding-top: 10px;
+    }
+
+    /* Classe que será adicionada via JavaScript para mostrar o menu */
+    header nav ul.active {
+        display: flex;
+    }
+    
+    header nav ul li {
+        margin: 10px 0; /* Espaçamento vertical para o menu mobile */
+    }
+
+    /* Mostra o ícone do menu hambúrguer (que vamos adicionar no HTML) */
+    #hamburger-icon {
+        display: block; /* Faz o ícone aparecer */
+    }
+    
+    /* --- Seção Hero --- */
+     #hero {
+        height: 60vh;
+    }
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    /* --- Seção de Depoimentos --- */
+    .testimonial-card {
+        padding: 20px;
+    }
+}
